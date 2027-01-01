@@ -1,0 +1,256 @@
+
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>After Hours — Furniture That Learned to Walk</title>
+<link rel="icon" href="data:,">
+<style>
+*{box-sizing:border-box}
+body{margin:0;overflow:hidden;background:#10120f;color:#fff0d1;font:0.9375rem serif;--edge:4%;--head:116px;--foot:148px;--safe:max(12px,env(safe-area-inset-bottom))}
+canvas,body:after{position:fixed;inset:0;width:100%;height:100%;touch-action:none}
+body:after{content:"";pointer-events:none;background:
+radial-gradient(ellipse at 51% 43%,transparent 35%,#110b091f 62%,#07060499 100%),
+linear-gradient(#080907c9,transparent calc(var(--head) + 90px)),
+linear-gradient(to top,#080805c7 0,#0b0907ab calc(var(--foot) - 62px),#0a080635 var(--foot),transparent calc(var(--foot) + 25px))}
+.lit:after{background:linear-gradient(#16222424,transparent 30%),
+linear-gradient(to top,#100f0ed9,#140f0bb0 calc(var(--foot) - 43px),transparent calc(var(--foot) + 30px))}
+.lit header:before,header:has(#record:not([hidden])):before{content:"";position:absolute;z-index:-1;inset:-90px -185px -112px -15vw;background:linear-gradient(90deg,#101918cf calc(100% - 184px),transparent);mask-image:linear-gradient(black calc(100% - 110px),transparent)}
+[hidden]{display:none!important}
+header{position:absolute;z-index:1;left:var(--edge);top:max(4.4%,env(safe-area-inset-top));text-shadow:0 2px 12px #000;pointer-events:none}
+h1{font:normal clamp(1.125rem,1.65vw,1.625rem)/1 serif;margin:0 0 6px}
+small{display:block;font:600 0.8125rem/1.3 serif;letter-spacing:.14em;text-transform:uppercase}
+#record{font:italic 1.375rem serif;color:#ffce94;text-shadow:0 1px 3px #000}
+#record>span:not(.lettering){display:block;font:0.875rem/1.7 serif;color:#ffedd1}
+header:has(#record:not([hidden])) small{display:none}
+button{color:inherit;background:none;border:0;font:inherit;min-width:46px;min-height:46px;display:grid;place-content:center;cursor:pointer;touch-action:manipulation}
+button:hover,button:focus-visible{color:#ffc488}
+button:disabled{color:#d1c2aa;cursor:default;opacity:1}
+button:focus-visible,input:focus-visible{outline:2px solid #fff0d1;outline-offset:1px}
+svg{width:26px;height:26px;stroke:currentColor;stroke-width:1.65;stroke-linejoin:round;stroke-linecap:round;fill:none;margin:auto}
+aside{position:fixed;right:max(86px,6.5%);top:max(2.7%,env(safe-area-inset-top));z-index:2;display:flex;flex-direction:row-reverse;align-items:center;gap:12px}
+#lights{position:fixed;z-index:2;right:max(1%,env(safe-area-inset-right));top:12%;width:72px;height:96px;padding:0;cursor:grab;touch-action:none}
+#lights:active{cursor:grabbing}
+#lights>span{position:absolute;width:max-content;top:100%;right:0;font:italic 1.125rem serif;text-shadow:0 1px 3px black,0 1px 6px black;background:#170f09de;padding:1px 7px 3px}
+#lights:active span,.lit #lights>span{display:none}
+#sound{position:relative;padding:0;background:radial-gradient(circle,#080b0cbd 25%,#080b0c9e 54%,transparent 71%)}
+#sound-label{position:absolute;width:max-content;right:0;top:100%;padding:3px 7px;background:#101714ed}
+#sound:not(:focus) #sound-label{opacity:0;pointer-events:none}
+#sound[aria-pressed=true] .off,#sound[aria-pressed=false] .on{display:none}
+#wake,#replace,.together #push{background:#ffca85;color:#271708;box-shadow:0 4px 12px #140a0666}
+#wake,#replace{font:1.25rem serif;padding:0 22px;min-height:50px}
+#wake{display:flex;align-items:center;gap:13px;justify-content:center;border-bottom:3px solid #bc7442}
+#wake:before{content:"";width:18px;height:18px;box-shadow:inset 6px -4px #422310;border-radius:50%;transform:rotate(-9deg)}
+#wake:hover,#replace:hover,.together #push:hover{background:#ffe3b2}
+#replace{font:italic 1.0625rem/1.2 serif;width:121px;padding:4px 12px;white-space:normal}
+section:has(#replace:not([hidden])) :is(#book,#push){display:none}
+.together{--foot:0px}
+.together header small,.together #lights>span{display:none}
+.together footer{left:auto;right:max(86px,6.5%);bottom:calc(var(--safe) + 32px)}
+.together:not(.lit) footer{display:none}
+.together nav,.together #lesson,.together section>:not(#push){display:none}
+.together section{width:auto}
+.together #push{padding:6px 13px;box-shadow:inset 0 -3px #bc7442,0 4px 12px #140a0666}
+.together #push svg{color:inherit}
+#hint{position:fixed;z-index:1;bottom:calc(var(--foot) - 10px);display:flex;align-items:center;gap:9px;left:50%;transform:translateX(-50%);white-space:nowrap;text-shadow:0 1px 5px #000;pointer-events:none}
+#hint:before,dialog:before{content:"";position:absolute;inset:-38px -110px;z-index:-1;background:radial-gradient(closest-side,#0b09079e,#0b090785 52%,#0b090733 78%,transparent)}
+dialog{background:none;color:inherit;border:0;overflow:visible;text-shadow:0 1px 5px #000}
+#hint svg{color:#ffc180;width:21px;height:21px}
+#hint svg+svg{margin-left:15px}
+footer{position:fixed;z-index:2;bottom:calc(var(--safe) + 10px);left:var(--edge);right:var(--edge);display:flex;align-items:center;justify-content:space-between}
+nav,section{display:flex;align-items:center;gap:12px}
+nav{margin-left:-12px}
+nav div{min-width:145px;text-align:center}
+nav small{color:#ffcf94}
+strong{display:block;font:normal 1.625rem/1.15 serif;letter-spacing:-.02em}
+nav button{min-height:58px;color:#ffce8a}
+section button{font:0.9375rem/1.4 serif;gap:7px;padding:4px;min-width:62px}
+section button>svg{color:#ffcd88}
+#lesson{width:min(34vw,430px);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between}
+#lesson button{padding:0;font:1.3125rem serif;display:flex;align-items:center;gap:8px}
+#lesson button>svg{width:20px;color:#ffbc7a}
+output{font:0.875rem serif;color:#ffdcaa;font-variant-numeric:tabular-nums}
+input{margin:0;cursor:ew-resize;touch-action:none;accent-color:#ff9859;min-height:46px}
+#ruler{width:100%;height:46px;position:relative;display:flex;align-items:center}
+#marks{position:absolute;inset:0 10px;pointer-events:none}
+#marks:before{content:"";position:absolute;inset:6px -10px;background:linear-gradient(transparent,#100905a8 30%,#100905a8 70%,transparent);mask-image:linear-gradient(90deg,transparent,#000 10px,#000 calc(100% - 10px),transparent)}
+#marks i{width:1px;height:12px;position:absolute;background:#f7dbb9c7;top:17px}
+#marks i:first-child,#marks i:last-child{height:20px;top:13px;background:#ffdcaa}
+#time{-webkit-appearance:none;appearance:none;width:100%;background:none;z-index:1}
+#time::-webkit-slider-runnable-track{height:2px;background:#f1d7ad99}
+#time::-webkit-slider-thumb{-webkit-appearance:none;background:#491e0f;border:6px solid #ffa361;width:20px;height:20px;border-radius:50%;margin-top:-9px;box-shadow:0 0 0 2px #321707}
+#time::-moz-range-track{height:2px;background:#f1d7ad99}
+#time::-moz-range-thumb{background:#491e0f;border:6px solid #ffa361;width:8px;height:8px;border-radius:50%}
+#slope{position:absolute;bottom:calc(100% + 10px);right:0;padding:4px 14px;background:#21170e;border-bottom:2px solid #d9a167;display:flex;align-items:center;gap:10px}
+#slope input{width:min(174px,42vw)}
+#try{font-size:0.875rem;white-space:nowrap}
+#slope output{display:inline-block;width:37px;text-align:right}
+@media(max-width:1050px){
+#lights{top:13%}
+body{--edge:3%;--foot:202px}
+footer{flex-wrap:wrap;bottom:var(--safe)}
+#lesson{width:100%;order:-1}
+nav,section{gap:2px}
+strong{font-size:1.3125rem}
+nav div{min-width:124px}
+#hint{font-size:0.875rem}
+#record{font-size:1.125rem}
+}
+@media(max-width:650px){
+#lights{top:10%;width:58px;height:86px}
+#lights>span{top:100%;right:0;font-size:.875rem}
+aside{right:max(17%,72px)}
+#sound-label{right:100%;top:18%}
+body{--edge:5%;--foot:calc(182px + var(--safe))}
+header,aside{top:max(3.5%,env(safe-area-inset-top))}
+h1{margin-bottom:9px}
+small{letter-spacing:.1em}
+#sound{font-size:0.875rem;gap:6px;padding:0}
+#sound svg{width:22px}
+#wake{position:fixed;right:72px;top:max(84px,calc(env(safe-area-inset-top) + 64px));font-size:1rem;min-height:46px;gap:8px;padding:0 12px}
+#wake:before{width:16px;height:16px}
+footer{left:2%;right:2%}
+.together #wake{left:20px;right:auto;top:auto;bottom:calc(var(--safe) + 24px)}
+.together footer{right:20px;bottom:calc(var(--safe) + 24px)}
+#lesson{margin:0 3%;width:94%}
+#step{font-size:0.8125rem}
+nav,section{justify-content:space-between;margin:0;gap:0}
+nav{width:48%}
+nav div{flex:1;min-width:0}
+nav small{letter-spacing:.035em}
+strong{font-size:1.0625rem}
+section{width:52%}
+section button{flex:1;min-width:46px;font-size:0.8125rem;padding:3px 0;gap:6px;white-space:nowrap}
+#replace{flex:2;min-width:90px;padding:2px 6px;font-size:0.9375rem}
+section svg{width:24px;height:24px}
+#hint{font-size:0.8125rem;gap:6px}
+}
+@media(max-width:28rem){
+nav,section{width:100%;justify-content:center}
+nav div{max-width:148px}
+body{--foot:218px}
+#lesson button>svg{width:16px}
+header small{max-width:260px}
+}
+@media(max-height:650px){
+#lights{top:118px}
+#hint{display:none}
+header,aside{top:12px}
+header small{display:none}
+body{--foot:160px}
+#wake{top:68px}
+}
+.outside header,.outside #hint,.outside #wake,.outside footer,.outside #lights>span,.together header{opacity:0;pointer-events:none}
+.outside:after{background:radial-gradient(ellipse at 50% 41%,transparent 38%,#020b1290 100%)}
+.outside aside{right:auto;left:2%;top:max(1%,env(safe-area-inset-top))}
+.outside #sound-label{left:100%;right:auto;top:20%}
+@media(min-width:1051px){
+body:not(.outside,.together) #lights{top:2.7%}
+body:not(.outside) #sound{position:fixed;left:calc(var(--edge) + 13rem);top:2.8%}
+body.together #sound{left:var(--edge)}
+body:not(.outside) #sound-label{left:100%;right:auto;top:18%}
+}
+@media(max-width:650px){.outside #lights{top:29%;right:1%}}
+.lettering{display:inline-block;max-width:100%;line-height:1.16;letter-spacing:normal;word-spacing:.045em}
+.word{display:inline-block;position:relative;vertical-align:middle;line-height:0}
+.source{position:absolute;inset:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+svg.ink{display:block;max-width:none;height:1.1em;overflow:visible;stroke:none;fill:currentColor;margin:0;pointer-events:none}
+header .ink,#sound .ink{filter:drop-shadow(0 1px 3px #090704)}
+#name{font-size:1.25rem}
+#lesson button{font-size:1.125rem}
+@media(max-width:650px){
+#name{font-size:1rem}
+#lesson button{font-size:1rem}
+#hint{display:none}
+header{max-width:58%}
+header small{display:none}
+}
+@media(max-width:28rem){
+nav,section{gap:.5rem}
+#lesson{margin:0;width:100%}
+#lesson button,.lettering{max-width:100%}
+section button{white-space:normal}
+footer{row-gap:3px}
+}
+@media(max-width:22rem){
+nav,section,#slope{flex-wrap:wrap}
+section button{min-width:4rem}
+header h1{font-size:1rem}
+.outside #lights{top:32%}
+#lesson button,#step{margin:auto}
+#wake{font-size:1rem}
+#sound{font-size:.8125rem}
+#sound-label{max-width:4.8rem}
+}
+@media(min-width:24rem) and (max-width:28rem){
+body{--foot:calc(164px + var(--safe))}
+nav,section{gap:0}
+nav{flex:1 1 11rem}
+section{width:min(100%,max(192px,12rem));flex-wrap:wrap}
+section button{min-width:max(46px,2.875rem)}
+#book .lettering{white-space:nowrap;word-spacing:0}
+nav div{min-width:0}
+}
+footer,#wake,#hint{transition:opacity .34s ease}
+body:has(:focus-visible) :is(footer,#wake,#hint),.together footer{transition:none}
+#resume{display:none;position:fixed;z-index:3;bottom:var(--safe);left:50%;transform:translateX(-50%);min-height:48px;padding:0 24px;gap:5px;font:1rem serif;white-space:nowrap;text-shadow:0 1px 3px #000}
+#resume:after{content:"";position:absolute;inset:-34px -84px;z-index:-1;pointer-events:none;background:radial-gradient(ellipse closest-side,#0908088f,#09080870 38%,#0908082b 70%,transparent)}
+#resume:before{content:"";width:8px;height:8px;transform:rotate(45deg);border:solid currentColor;border-width:2px 0 0 2px;justify-self:center}
+.quiet:not(.outside,.building,.landing,.together) #resume{display:grid}
+.quiet:not(.together) footer:not(:focus-within),.quiet:not(.together) #wake:not(:focus),.quiet #hint,.quiet #lights>span,.quiet header small{opacity:0;pointer-events:none}
+.quiet:after,.together:after{background:radial-gradient(ellipse at 50% 45%,transparent 43%,#0b090952 100%)}
+.quiet:not(.together) #wake:not(:focus){position:fixed;left:var(--edge);top:12%}
+.quiet.lit header:before{background:#0a1719df}
+.quiet:not(.outside,.lit) header:before{content:"";position:absolute;inset:-38px -68px -12px -64px;z-index:-1;background:radial-gradient(ellipse closest-side,#090a09bc 45%,transparent)}
+#build{background:#2b190f;border:1px solid #ffd18bba;color:#ffe6bb;padding:0 15px;text-shadow:0 1px 3px #130904,0 0 6px #130904}
+#build:hover{border-color:currentColor;color:#fff6e4}
+.quiet #build:not(:focus),.outside #build:not(:focus){opacity:0;pointer-events:none}
+.outside #build{position:fixed;left:3%;top:12%}
+.together #build,.building :is(#build,#lights,#wake,footer,#hint,header),.personal :is(#lesson,#build),.together #commission{display:none}
+.landing :is(#build,#lights,#wake,footer,#hint,header){visibility:hidden}
+@media(max-width:650px){
+#build{position:fixed;top:max(138px,calc(env(safe-area-inset-top) + 118px));right:72px;padding:0 11px;font-size:.875rem}
+}
+@media(min-width:384px) and (max-width:650px) and (min-height:651px){
+body:not(.outside,.together) #wake{padding:0 6px}
+body:not(.outside) #build{top:max(84px,calc(env(safe-area-inset-top) + 64px));left:10px;right:auto;padding:0 5px}
+.outside #lights{top:20%}
+body:not(.outside,.together) #lights{top:2.7%}
+.together #lights{top:6%}
+}
+body:has(#record:not([hidden])) #build{display:none}
+@media(prefers-reduced-motion:reduce){footer,#wake,#hint{transition:none}}
+#hint.error{display:block;opacity:1;z-index:3;bottom:50%;width:max-content;max-width:94%;white-space:normal;text-align:center}
+</style>
+</head>
+<body class="outside quiet">
+<canvas role="img" aria-label="A chair takes its first steps in a closed furniture store."></canvas>
+<header><h1>After Hours</h1><small>Furniture that learned to walk</small><div id="record" aria-live="polite" hidden></div></header>
+<aside><button id="sound" aria-pressed="false" aria-labelledby="sound-label"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 9h4l6-5v16l-6-5H2Z"/><path class="on" d="M15 8q4 4 0 8M18 5q7 7 0 14"/><path class="off" d="m16 9 6 6m-6 0 6-6"/></svg><span id="sound-label">Sound</span></button>
+<button id="wake">Wake them all</button><button id="build">Build your own</button></aside>
+<button id="lights" aria-label="Shop lights" aria-pressed="false" aria-keyshortcuts="L" title="Lights on (L)"><span>Lights</span></button>
+<div id="hint" role="status"><svg viewBox="0 0 24 24"><path d="M8 9V4a1.5 1.5 0 0 1 3 0v7-5a1.5 1.5 0 0 1 3 0v5-4a1.5 1.5 0 0 1 3 0v5-3a1.5 1.5 0 0 1 3 0v7l-3 6H9l-6-8q-1-3 2-2l3 2V9Z"/></svg>Drag the chair<svg viewBox="0 0 24 24"><ellipse cx="12" cy="16" rx="10" ry="4"/><path d="M12 3v12m-4-4 4 4 4-4"/></svg>Tap the floor to steer</div>
+<button id="resume" aria-controls="controls" aria-label="Show controls">Crooked chair</button>
+<footer id="controls">
+<nav aria-label="Furniture">
+<button id="prev" aria-label="Previous piece"><svg viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg></button>
+<div><small id="number">11 / 12</small><strong id="name">Crooked chair</strong></div>
+<button id="next" aria-label="Next piece"><svg viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></button>
+</nav>
+<div id="lesson">
+<button id="rewind"><svg viewBox="0 0 24 24"><path d="m12 5-10 7 10 7Zm10 0-10 7 10 7Z"/></svg>Rewind training</button><output id="step" for="time">First try to full stride</output>
+<div id="ruler"><div id="marks"></div><input type="range" id="time" min="0" max="100" step="1" value="100" aria-label="Training progress"></div>
+</div>
+<section aria-label="Try it">
+<button id="replace" hidden>Put back on display</button>
+<button id="book"><svg viewBox="0 0 24 24"><path d="M5 19V6a3 3 0 0 1 3-3h11v13H8a2.5 2.5 0 0 0 0 5h11v-5M10 6v5l2-1.5 2 1.5V6"/></svg><span>Book +</span></button>
+<button id="tilt" aria-expanded="false" aria-controls="slope"><svg viewBox="0 0 24 24"><path d="M2 19h20V7ZM6 12V4M3 7l3-3 3 3"/></svg><span>Tilt</span></button>
+<label id="slope" hidden><span id="try"></span><input type="range" id="angle" aria-label="Floor slope" value="0" min="0" step="1"><output for="angle">0°</output></label>
+<button id="push"><svg viewBox="0 0 24 24"><path d="M2 9h5M1 13h6M3 17h4M10 18l-1-6a1.5 1.5 0 0 1 3-.5l.3 1V5a1.35 1.35 0 0 1 2.7 0v5-7a1.35 1.35 0 0 1 2.7 0v7-5a1.35 1.35 0 0 1 2.7 0v6-3a1.25 1.25 0 0 1 2.5 0v7l-2 6h-8Z"/></svg>Nudge</button>
+<button id="reset"><svg viewBox="0 0 24 24"><path d="M4 11a8.5 8.5 0 1 1 2 7M4 5v6h6"/></svg>Reset</button>
+</section>
+</footer>
+<script type="module" src="store.js"></script>
+</body>
+</html>

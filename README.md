@@ -32,4 +32,4 @@ Then open the address it prints. Any static web host works too, also in a subfol
 | `furniture-policies/`, `unseen-policies/` | the trained networks, and the ones saved while they were learning |
 | `aisle.bin`, `shelf.bin`, `window.bin` | the bounced light, worked out beforehand |
 
-Made by ReplayMakes with AI models. The software by others is listed in `THIRD-PARTY.md`.
+Made by ReplayMakes. This content was made with AI. The software by others is listed in `THIRD-PARTY.md`.

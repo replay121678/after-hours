@@ -6,8 +6,6 @@
 | three.js (inside the JavaScript files) | 0.187.0 | MIT |
 | Besley, the lettering on the walls and the window (as outlines) | | SIL Open Font License 1.1 |
 
-The shapes in `looks/` were made from our own pictures with TripoSG (MIT). The model itself is not in this folder.
-
 ## three.js
 
 ```
